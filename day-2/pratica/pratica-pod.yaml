@@ -1,0 +1,12 @@
+apiVersion: v1 # versão da API do Kubernetes
+kind: Pod # tipo do recurso que está sendo criado
+metadata: # metadados do Pod
+  name: nginx # nome do Pod
+  labels: # rótulos associados ao Pod
+    app: nginx # rótulo "app" com valor "nginx"
+spec: # especificações do Pod
+  containers: # definição dos containers dentro do Pod
+  - name: nginx # nome do container
+    image: nginx # imagem do container
+    ports: # portas expostas pelo container
+    - containerPort: 80 # porta 80 do container

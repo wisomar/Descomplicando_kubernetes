@@ -1,0 +1,15 @@
+apiVersion: v1 # Indica a versão da API do Kubernetes que está sendo usada.
+kind: PersistentVolume # Define o tipo do recurso, neste caso, um PersistentVolume.
+metadata:
+  name: pv-volume # Nome do PersistentVolume.
+  labels:
+    storage: local # Rótulo para identificar o volume.
+spec: # Especificações do PersistentVolume.
+  capacity:
+    storage: 1Gi # Capacidade de armazenamento do volume.
+  accessModes:
+    - ReadWriteOnce # Modo de acesso ao volume (pode ser montado como leitura e escrita por um único nó).
+  persistentVolumeReclaimPolicy: Retain # Política de retenção do volume após a liberação (neste caso, o volume será retido).
+  hostPath: # Tipo de armazenamento que vamos utilizar, no caso um hostPath
+    path: "/mnt/data" # Caminho do hostPath, do nosso nó, onde o PV será criado
+  storageClassName: local-storage # Nome da classe de armazenamento associada ao volume.

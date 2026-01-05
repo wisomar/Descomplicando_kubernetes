@@ -1,0 +1,18 @@
+apiVersion: v1 # Definição da versão da API
+kind: Pod # Tipo do recurso
+metadata: 
+  name: ubuntu # Nome do Pod
+spec: # Especificações do Pod
+  containers: # Containers que estarão dentro do Pod
+  - name: ubuntu-container # Nome do container
+    image: ubuntu # Imagem do container
+    args: # Comando para manter o container em execução
+      - sleep
+      - infinity
+    resources: # Definição de recursos para o container
+      limits: # Limites de recursos
+        memory: "128Mi" # Limite de memória de 128Mi
+        cpu: "500m" # Limite de CPU de 500 millicores (0.5 CPU)
+      requests: # Requisições de recursos
+        memory: "64Mi" # Requisição mínima de memória de 64Mi
+        cpu: "0.3" # Requisição mínima de CPU de 300 millicores (0.3 CPU)

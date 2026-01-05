@@ -1,0 +1,29 @@
+apiVersion: v1 # define a versão da API
+kind: Pod # define o tipo do objeto
+metadata: # metadados do Pod
+  name: nginx # nome do Pod
+  labels: # rótulos do Pod
+    app: nginx # rótulo do Pod
+spec: # especificações do Pod
+  containers: # definição dos containers do Pod
+    - name: nginx # nome do container
+      image: nginx # imagem do container
+      ports: # definição das portas do container
+        - containerPort: 80 # porta do container
+        - containerPort: 443 # porta do container
+      volumeMounts: # definição dos volumes do container
+        - name: nginx-config-volume # nome do volume
+          mountPath: /etc/nginx/nginx.conf # caminho onde o volume será montado no container
+          subPath: nginx.conf # subcaminho do volume
+  volumes: # definição dos volumes do Pod
+     - name: nginx-config-volume # nome do volume
+       configMap: # definição do ConfigMap
+         name: nginx-config # nome do ConfigMap
+     - name: nginx-tls-volume # nome do volume
+       secret: # definição do Secret
+         secretName: meu-servico-web-tls-secret # nome do Secret
+         items: # itens do Secret
+          - key: certificado.crt # chave do certificado TLS
+            path: certificado.crt # caminho onde o certificado será montado no volume
+          - key: chave-privada.key # chave da chave privada TLS
+            path: chave-privada.key # caminho onde a chave privada será montada no volume

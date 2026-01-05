@@ -1,0 +1,13 @@
+apiVersion: v1 # Define a versão da API para Service
+kind: Service # Define o tipo de recurso como Service
+metadata:
+  name: meu-aplicativo # Nome do Service
+spec:
+  type: NodePort # Tipo do Service é NodePort
+  selector: # Seleciona os pods associados a este Service
+    app: meu-app # Nome do rótulo do aplicativo a ser selecionado
+  ports: # Define as portas do Service
+    - protocol: TCP # Protocolo da porta
+      port: 80 # Porta do Service, que será mapeada para a porta 8080 do Pod
+      targetPort: 8080 # Porta dos Pods
+      nodePort: 30080   # Porta do Node, que será mapeada para a porta 80 do Service

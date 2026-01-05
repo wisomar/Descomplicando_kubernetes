@@ -1,0 +1,26 @@
+apiVersion: apps/v1 # Definição da versão da API
+kind: ReplicaSet # Tipo do recurso
+metadata: # Metadados do ReplicaSet
+  labels: # Rótulos para identificar o ReplicaSet
+    app: nginx-app # Rótulo do ReplicaSet
+  name: nginx-replicaset # Nome do ReplicaSet
+spec: # Especificações do ReplicaSet
+  replicas: 3 # Número de réplicas do Pod
+  selector: # Seletor para identificar os Pods gerenciados por este ReplicaSet
+    matchLabels: # Rótulos que o Pod deve ter para ser gerenciado por este ReplicaSet
+      app: nginx-app # Rótulo do Pod
+  template: # Template do Pod
+    metadata: # Metadados do Pod
+      labels: # Rótulos do Pod
+        app: nginx-app # Rótulo do Pod
+    spec: # Especificações do Pod
+      containers: # Containers que estarão dentro do Pod
+      - image: nginx:1.19.3 # Imagem do container
+        name: nginx # Nome do container
+        resources: # Definição de recursos para o container
+          limits: # Limites de recursos
+            memory: "256Mi" # Limite de memória de 256Mi
+            cpu: "0.5" # Limite de CPU de 0.5 CPU
+          requests: # Requisições de recursos
+            memory: "128Mi" # Requisição mínima de memória de 128Mi
+            cpu: "0.25" # Requisição mínima de CPU de 0.25 CPU

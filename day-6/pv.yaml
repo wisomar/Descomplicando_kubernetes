@@ -1,0 +1,16 @@
+apiVersion: v1 # API version do Kubernetes
+kind: PersistentVolume # Tipo do recurso
+metadata: # Metadados do recurso
+  name: meu-pv # Nome do Persistent Volume
+  labels: # Rótulos para o recurso
+    storage: lento # Rótulo indicando tipo de armazenamento
+spec: # Especificações do Persistent Volume
+  capacity: # Capacidade do volume
+    storage: 1Gi # Tamanho do volume 
+  accessModes: # Modos de acesso suportados
+    - ReadWriteOnce # Permite leitura e escrita por um único nó
+  persistentVolumeReclaimPolicy: Retain # Política de retenção do volume
+  storageClassName: wisomar # Classe de armazenamento associada
+  hostPath: # Caminho no host onde o volume está localizado
+    path: /mnt/data # Caminho do diretório no host
+

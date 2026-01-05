@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: StatefulSet # Tipo do recurso que estamos criando, no caso, um StatefulSet
+metadata: # Metadados do recurso
+  name: nginx # Nome do StatefulSet
+spec: # Especificações do StatefulSet
+  serviceName: "nginx" # Nome do serviço que irá gerenciar os Pods do StatefulSet
+  replicas: 3 # Número de réplicas (Pods) que queremos criar
+  selector: # Seletor para identificar os Pods que pertencem a este StatefulSet
+    matchLabels: # Rótulos que os Pods devem ter para serem gerenciados por este StatefulSet
+      app: nginx # Rótulo que identifica os Pods deste StatefulSet
+  template: # Template para os Pods que serão criados pelo StatefulSet
+    metadata: # Metadados dos Pods
+      labels: # Rótulos dos Pods
+        app: nginx # Rótulo que identifica os Pods deste StatefulSet
+    spec: # Especificações dos Pods
+      containers: # Contêineres que serão executados nos Pods
+      - name: nginx # Nome do contêiner
+        image: nginx # Imagem do contêiner
+        ports: # Portas expostas pelo contêiner
+        - containerPort: 80 # Porta 80 para o NGINX
+          name: web # Nome da porta
+        volumeMounts: # Montagens de volume para o contêiner
+        - name: www # Nome do volume a ser montado
+          mountPath: /usr/share/nginx/html # Caminho dentro do contêiner onde o volume será montado
+  volumeClaimTemplates: # Como estamos utilizando StatefulSet, precisamos criar um template de volume para cada Pod, entã ao invés de criarmos um volume diretamente, criamos um template que será utilizado para criar um volume para cada Pod
+  - metadata: # Metadados do template de volume
+      name: www # Nome do volume, assim teremos o volume www-0, www-1 e www-2
+    spec:   # Especificações do template de volume
+      accessModes: [ "ReadWriteOnce" ]
+      resources: # Recursos solicitados para o volume
+        requests: # Requisições de recursos para o volume
+          storage: 1Gi # Cada volume terá 1Gi de armazenamento
+

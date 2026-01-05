@@ -1,0 +1,13 @@
+apiVersion: v1 # define a versão da API
+kind: Service # define o tipo de recurso como Serviço
+metadata: # metadados do Serviço
+  name: meu-servico-nodeip # nome do Serviço
+spec: # especificações do Serviço
+  type: NodePort # tipo do Serviço
+  selector: # seletor de rótulos para identificar os pods alvo
+    app: nginx-sts # rótulo do aplicativo
+  ports: # definição das portas do Serviço
+    - name: http # nome da porta
+      port: 80 # porta do Serviço
+      targetPort: 80 # porta alvo nos pods
+      nodePort: 30080 # porta exposta em cada nó do cluster

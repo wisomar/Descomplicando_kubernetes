@@ -1,0 +1,22 @@
+apiVersion: v1 # versão da API do Kubernetes
+kind: Service # tipo do recurso
+metadata: # metadados do recurso
+  name: meu-service # nome do serviço
+spec: # especificações do serviço
+  type: externalName # tipo do serviço
+  externalName: meu-db.exemplo.com.br # nome externo para o qual o serviço irá resolver
+
+
+
+# O tipo de serviço ExternalName é um pouco diferente dos outros tipos de serviço. 
+# Ele não expõe um conjunto de Pods, mas sim um nome de host externo. 
+# Por exemplo, você pode ter um serviço que expõe um banco de dados externo, ou um serviço que expõe um serviço de e-mail externo
+
+# Criar um alias para um serviço externo: Suponha que você tenha um banco de dados hospedado fora do seu cluster Kubernetes, 
+# mas você deseja que suas aplicações dentro do cluster se refiram a ele pelo mesmo nome, como se estivesse dentro do cluster. 
+# Nesse caso, você pode usar um ExternalName para criar um alias para o endereço do banco de dados.
+
+# Abstrair serviços dependentes do ambiente: Outro uso comum para ExternalName é quando você tem ambientes diferentes, 
+# como produção e desenvolvimento, que possuem serviços externos diferentes. 
+# Você pode usar o mesmo nome de serviço em todos os ambientes, mas apontar para diferentes endereços externos.
+

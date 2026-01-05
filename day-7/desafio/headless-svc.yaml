@@ -1,0 +1,12 @@
+apiVersion: v1 # indica que esta é uma API de versão v1
+kind: Service # define o tipo de recurso como Service
+metadata: # metadados do serviço
+  name: meu-servico-web # nome do serviço
+spec: # especificações do serviço
+  clusterIP: None # define o serviço como headless (sem IP de cluster)
+  selector: # seletor para associar o serviço aos pods
+    app: nginx-sts # seleciona pods com o rótulo app=nginx-sts
+  ports: # define as portas do serviço
+    - name: http # nome da porta
+      port: 80 # porta do serviço
+      targetPort: 80 # porta alvo nos pods

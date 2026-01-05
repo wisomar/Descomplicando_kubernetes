@@ -1,0 +1,18 @@
+apiVersion: v1 # Definimos a versão da API que iremos utilizar
+kind: Pod # Definimos o tipo de recurso que iremos criar
+metadata:
+  name: pod-com-emptydir # Definimos o nome do Pod
+spec: # Definimos a especificação do Pod
+  containers:
+  - name: container-com-emptydir # Definimos o nome do container
+    image: nginx:1.19.2 # Definimos a imagem que iremos utilizar
+    args: # Definimos os argumentos que iremos passar para o container
+      - sleep # Fazemos o container dormir para que ele não termine imediatamente
+      - infinity # Fazemos o container dormir para sempre
+    volumeMounts: # Definimos os volumes que iremos montar no container
+      - name: primeiro-emptydir # Definimos o nome do volume que iremos montar
+        mountPath: /wisomar # Definimos o caminho onde iremos montar o volume
+  volumes: # Definimos os volumes que iremos utilizar no Pod
+    - name: primeiro-emptydir # Definimos o nome do volume
+      emptyDir:  # Definimos que o volume é do tipo emptyDir
+        sizeLimit: "256Mi" # Definimos o tamanho máximo do volume

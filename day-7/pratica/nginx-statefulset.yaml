@@ -1,0 +1,32 @@
+apiVersion: apps/v1 # Define a versão da API para StatefulSet
+kind: StatefulSet # Define o tipo de recurso como StatefulSet
+metadata:
+  name: nginx # Nome do StatefulSet
+spec:
+  serviceName: "nginx" # Nome do serviço associado ao StatefulSet
+  replicas: 3 # Número de réplicas (pods) a serem criadas
+  selector: # Seleciona os pods gerenciados por este StatefulSet
+    matchLabels:
+      app: nginx
+  template: # Template do pod
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx # Nome do contêiner
+        image: nginx:latest # Imagem do contêiner
+        ports:
+        - containerPort: 80 # Porta exposta pelo contêiner
+          name: web # Nome da porta
+        volumeMounts: # Montagem de volume no contêiner
+        - name: www # Nome do volume
+          mountPath: /usr/share/nginx/html # Caminho onde o volume será montado
+  volumeClaimTemplates: # Template para criação de PersistentVolumeClaims
+  - metadata:
+      name: www # Nome do PersistentVolumeClaim
+    spec:
+      accessModes: [ "ReadWriteOnce" ] # Modo de acesso ao volume
+      resources:
+        requests:
+          storage: 1Gi # Quantidade de armazenamento solicitada

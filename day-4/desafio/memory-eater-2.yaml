@@ -49,12 +49,25 @@ spec:
 
     # Readiness Probe - Verifica se pode receber requisição
     readinessProbe:
-      httpGet:
+      #exec:
+        #command: # Comando para checar readiness
+        #  - curl
+        #  - localhost:8080/readyz  
+      httpGet: # Alternativamente, poderia ser um httpGet ou tcpSocket ex:
         path: /readyz
         port: 8080
-      initialDelaySeconds: 5
-      periodSeconds: 5
-      failureThreshold: 3
-      successThreshold: 1
+      #tcpSocket: # Ou um tcpSocket
+        #port: 8080  
+      #initialDelaySeconds: 5
+      #periodSeconds: 5
+      #failureThreshold: 3
+      #successThreshold: 1
 
   restartPolicy: Always
+
+### probes sempre dentro do container
+### podemos colocar nas probes:
+
+#httpGet
+#tcpSocket
+#exec:

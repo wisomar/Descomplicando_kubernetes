@@ -1,0 +1,13 @@
+apiVersion: v1 # establece a headless service
+kind: Service # establece el tipo de recurso
+metadata: # metadatos del recurso
+  name: nginx # nome do serviço
+  labels: # etiquetas do serviço
+    app: nginx # etiqueta para identificar o app
+spec: # especificación del servicio
+  ports: # puertos del servicio
+  - port: 80 # puerto expuesto
+    name: http # nombre del puerto
+  clusterIP: None # establece el servicio como headless
+  selector: # selector para los pods
+    app: nginx # etiqueta para seleccionar los pods del app nginx

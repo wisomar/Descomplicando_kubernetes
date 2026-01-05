@@ -1,0 +1,15 @@
+apiVersion: v1 # Definição da versão da API
+kind: Pod # Tipo do recurso
+metadata:
+  name: wisomar # Nome do Pod que será criado
+  labels:
+    run: wisomar # Rótulo para identificar o Pod
+spec: # Especificações do Pod
+  containers: # containers que estarão dentro do Pod
+  - name: wisomar-container # Nome do primeiro container
+    image: nginx # Imagem do container
+    ports: # Portas expostas pelo container
+    - containerPort: 80 # Porta 80 para o container nginx
+  - name: alpine-container # Nome do segundo container
+    image: alpine # Imagem do container
+    args: ["sleep", "1000"] # Comando para manter o container em execução

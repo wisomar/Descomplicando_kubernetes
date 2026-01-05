@@ -1,0 +1,34 @@
+apiVersion: apps/v1 # Versão da API do Kubernetes do objeto
+kind: Deployment # Tipo do objeto
+metadata: # Informações sobre o objeto
+  labels: # Rótulos do objeto
+    app: nginx-deployment # Rótulo do aplicativo
+  name: nginx-deployment # Nome do Deployment
+spec: # Especificações do Deployment
+  replicas: 3 # Número de réplicas do pod
+  selector: # Seletor para identificar os pods gerenciados por este Deployment
+    matchLabels: # Rótulos que os pods devem ter para serem selecionados
+      app: nginx-deployment # Rótulo do aplicativo
+  strategy: {} # Estratégia de atualização do Deployment (padrão)
+  template: # Template do pod
+    metadata: # Metadados do pod
+      labels: # Rótulos do pod
+        app: nginx-deployment # Rótulo do aplicativo
+    spec: # Especificações do pod
+      containers: # Lista de contêineres no pod
+      - image: nginx:1.19.2 # Imagem do contêiner
+        name: nginx # Nome do contêiner
+        resources: # Recursos do contêiner (vazio, usa padrão)
+          limits: # Limites de recursos (vazio)
+            cpu: "0.5" # Limite de CPU (0.5 cores)
+            memory: 256Mi # Limite de memória (256 MiB)
+          requests: # Requisições de recursos (vazio)
+            cpu: "0.25" # Requisição de CPU (0.25 cores)
+            memory: 128Mi # Requisição de memória (128 MiB)
+        livenessProbe: # Configuração da sonda de vivacidade
+          tcpSocket: # Tipo de sonda TCP
+            port: 80 # Porta a ser verificada
+          initialDelaySeconds: 10 # Tempo de espera antes da primeira verificação (15 segundos
+          periodSeconds: 10 # Intervalo entre as verificações (5 segundos)
+          timeoutSeconds: 5 # Tempo limite para a verificação (2 segundos)
+          failureThreshold: 3 # Número de falhas antes de considerar o contêiner como não saudável (3 falhas)

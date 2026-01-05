@@ -1,0 +1,7 @@
+apiVersion: storage.k8s.io/v1 # Definimos a versão da API que iremos utilizar
+kind: StorageClass # Definimos o tipo de recurso que iremos criar
+metadata:
+  name: meu-storageclass # Definimos o nome da StorageClass
+provisioner: kubernetes.io/no-provisioner # Definimos o provisionador que iremos utilizar
+reclaimPolicy: Retain # Definimos a política de recuperação do volume
+volumeBindingMode: WaitForFirstConsumer # Definimos o modo de vinculação do volume

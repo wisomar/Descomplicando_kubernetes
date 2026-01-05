@@ -1,0 +1,31 @@
+apiVersion: apps/v1 # Definição da versão da API
+kind: Deployment # Tipo do recurso
+metadata:
+  labels: # Rótulos para identificar o Deployment
+    app: nginx-deployment # Rótulo do Deployment
+  name: nginx-deployment # Nome do Deployment
+spec: # Especificações do Deployment
+  replicas: 10 # Número de réplicas do Pod
+  selector: # Seletor para identificar os Pods gerenciados por este Deployment
+    matchLabels: # Rótulos que o Pod deve ter para ser gerenciado por este Deployment
+      app: nginx-deployment # Rótulo do Pod
+  strategy: # Estratégia de atualização
+    type: Recreate # Tipo de estratégia de atualização (Recreate ou RollingUpdate)
+    #rollingUpdate: # Configurações específicas para a estratégia de Rolling Update
+      #maxSurge: 1 # Número máximo de Pods adicionais que podem ser criados durante a atualização
+      #maxUnavailable: 2 # Número máximo de Pods que podem estar indisponíveis durante a atualização
+  template: # Template do Pod
+    metadata: # Metadados do Pod
+      labels: # Rótulos do Pod
+        app: nginx-deployment # Rótulo do Pod
+    spec: # Especificações do Pod
+      containers: # Containers que estarão dentro do Pod
+      - image: nginx:1.15.0 # Imagem do container
+        name: nginx # Nome do container
+        resources: # Definição de recursos para o container
+          limits: # Limites de recursos
+            memory: "256Mi" # Limite de memória de 256Mi
+            cpu: "500m" # Limite de CPU de 500 millicores (0.5 CPU)
+          requests: # Requisições de recursos
+            memory: "128Mi" # Requisição mínima de memória de 128Mi
+            cpu: "250m" # Requisição mínima de CPU de 250 millicores (0.25 CPU)

@@ -1,0 +1,19 @@
+apiVersion: v1 # Definição da versão da API
+kind: Pod # Tipo do recurso
+metadata:
+  name: wisomar # Nome do Pod
+  labels: # Rótulos para identificar o Pod
+    run: wisomar # Rótulo para identificar o Pod
+spec: # Especificações do Pod
+  containers: # Containers que estarão dentro do Pod
+  - name: wisomar-container # Nome do container
+    image: nginx # Imagem do container
+    ports: # Portas expostas pelo container
+    - containerPort: 80 # Porta 80 para o container nginx
+    resources: # Definição de recursos para o container
+      limits: # Limites de recursos
+        memory: "128Mi" # Limite de memória de 128Mi
+        cpu: "500m" # Limite de CPU de 500 millicores (0.5 CPU)
+      requests: # Requisições de recursos
+        memory: "64Mi" # Requisição mínima de memória de 64Mi
+        cpu: "250m" # Requisição mínima de CPU de 250 millicores (0.25 CPU)

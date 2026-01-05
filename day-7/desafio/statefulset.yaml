@@ -1,0 +1,48 @@
+apiVersion: apps/v1 # define a versão do StatefulSet
+kind: StatefulSet # define o tipo de recurso como StatefulSet
+metadata: # metadados do StatefulSet
+  name: nginx-sts # nome do StatefulSet
+spec: # especificações do StatefulSet
+  serviceName: meu-servico-web # nome do serviço headless associado ao StatefulSet
+  replicas: 2 # número de réplicas (pods) do StatefulSet
+  selector: # seletor de rótulos para identificar os pods gerenciados pelo StatefulSet
+    matchLabels: # rótulos que os pods devem ter
+      app: nginx-sts # rótulo do aplicativo
+  template: # modelo de pod para os pods do StatefulSet
+    metadata: # metadados do pod
+      labels: # rótulos do pod
+        app: nginx-sts # rótulo do aplicativo
+    spec: # especificações do pod
+      terminationGracePeriodSeconds: 10 # período de graça para término do pod
+      volumes: # definição dos volumes do pod
+        - name: www # nome do volume
+          emptyDir: {} # tipo de volume (diretório vazio)
+      containers: # definição dos containers no pod
+        - name: nginx # nome do container
+          image: nginx:latest # imagem do container
+          ports: # portas expostas pelo container
+            - name: http # nome da porta
+              containerPort: 80 # porta do container
+          volumeMounts: # montagem de volumes no container
+            - name: www # nome do volume
+              mountPath: /usr/share/nginx/html # caminho de montagem no container
+          command: # comando personalizado para o container
+            - /bin/sh # shell para executar comandos
+            - -c # comando a ser executado
+            - | # início do bloco de comandos
+              echo "Pod: $(hostname)" > /usr/share/nginx/html/index.html; # cria um arquivo index.html com o nome do pod
+              exec nginx -g 'daemon off;' # inicia o servidor nginx
+          readinessProbe: # sonda de prontidão para o container
+            httpGet: # método HTTP para a sonda
+              path: / # caminho para a sonda
+              port: 80 # porta para a sonda
+            initialDelaySeconds: 3 # atraso inicial antes de iniciar a sonda
+            periodSeconds: 5 # intervalo entre as sondas
+          livenessProbe: # sonda de vivacidade para o container
+            httpGet: # método HTTP para a sonda
+              path: / # caminho para a sonda
+              port: 80 # porta para a sonda
+            initialDelaySeconds: 10 # atraso inicial antes de iniciar a sonda
+            periodSeconds: 10 # intervalo entre as sondas
+
+
